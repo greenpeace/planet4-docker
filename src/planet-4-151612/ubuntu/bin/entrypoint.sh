@@ -16,7 +16,7 @@ done
 [[ -x /app/bin/add_user.sh ]] && /app/bin/add_user.sh
 
 # Install configuration overrides
-[[ -d /app/etc ]] && rsync -aK /app/etc/* /etc/
+[[ -d /app/etc ]] && rsync -a /app/etc/* /etc/
 
 [[ -d /etc/my_init.d ]] && chmod 755 /etc/my_init.d/*.sh
 
