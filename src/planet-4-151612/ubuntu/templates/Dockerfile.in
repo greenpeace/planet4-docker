@@ -4,17 +4,9 @@ COPY . /app/
 
 # hadolint ignore=DL3008
 RUN apt-get update && \
-    apt-get -y install lsb-release ca-certificates curl && \
-    curl -sSLo /tmp/debsuryorg-archive-keyring.deb https://packages.sury.org/debsuryorg-archive-keyring.deb && \
-    dpkg -i /tmp/debsuryorg-archive-keyring.deb && \
-    sh -c 'echo "deb [signed-by=/usr/share/keyrings/debsuryorg-archive-keyring.gpg] https://packages.sury.org/php/ $(lsb_release -sc) main" > /etc/apt/sources.list.d/php.list' && \
-    apt-get update && \
     apt-get -y upgrade && \
-    apt-get install --no-install-recommends -y \
-      rsync \
-      time \
-      tzdata \
-      wget && \
+    apt-get install --no-install-recommends -y gnupg ca-certificates lsb-release rsync \
+      time tzdata wget && \
     apt-get clean && \
     rm -fr /tmp/* /var/tmp/* /var/lib/apt/lists/* /var/cache/apt/apt-get/* && \
     chmod 755 /app/bin/* && \
@@ -23,7 +15,8 @@ RUN apt-get update && \
     wget -nv https://github.com/jwilder/dockerize/releases/download/v${DOCKERIZE_VERSION}/dockerize-linux-amd64-v${DOCKERIZE_VERSION}.tar.gz && \
     tar -C /app/bin -xzvf dockerize-linux-amd64-v${DOCKERIZE_VERSION}.tar.gz && \
     rm dockerize-linux-amd64-v${DOCKERIZE_VERSION}.tar.gz && \
-    rm -fr /etc/service/sshd
+    rm -fr /etc/service/sshd && \
+    userdel -r -f ubuntu
 
 FROM scratch
 
