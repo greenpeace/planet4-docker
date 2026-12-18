@@ -33,7 +33,7 @@ else
     libgd-dev \
     libgeoip-dev \
     libgoogle-perftools-dev \
-    libpcre3-dev \
+    libpcre2-dev \
     libperl-dev \
     libssl-dev \
     libtool \
